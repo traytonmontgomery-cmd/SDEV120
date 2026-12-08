@@ -1,0 +1,37 @@
+// This pseudocode is intended to determine whether students have
+// passed or failed a course; student needs to average 60 or
+// more on two tests.
+//
+// Fixes I made:
+// 1. Added "input firstTest" after the first prompt. The prompt was
+//    displayed but the user's answer was never stored, so the while
+//    loop was checking a variable that had no value.
+// 2. Added "input firstTest" at the end of the loop after the prompt,
+//    so a new score (or 0 to quit) is read each time through.
+// 3. Fixed the average calculation to (firstTest + secondTest) / 2.
+//    Without the parentheses, only secondTest was divided by 2, so
+//    the average came out wrong.
+// 4. Fixed the spelling of "ouput" to "output" so the variable and
+//    statement names are used the same way through the whole program.
+start
+   Declarations
+      num firstTest
+      num secondTest
+      num average
+      num PASSING = 60
+   output "Enter first score or 0 to quit "
+   input firstTest
+   while firstTest not equal to 0
+      output "Enter second score "
+      input secondTest
+      average = (firstTest + secondTest) / 2
+      output "Average is ", average
+      if average >= PASSING then
+         output "Pass"
+      else
+         output "Fail"
+      endif
+      output "Enter first score or 0 to quit "
+      input firstTest
+   endwhile
+stop

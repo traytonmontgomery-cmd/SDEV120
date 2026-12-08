@@ -1,0 +1,40 @@
+Question: You have been tasked with reviewing and updating this program. What steps would you take to identify any issues in the code?
+Your Response: First I would read through the whole program line by line and check the declarations to make sure every variable is spelled the same way each time it is used. Then I would desk-check the program with test data I already know the answer for, like a first score of 100 and a second score of 80, which should give an average of 90 and a "Pass". I would follow the loop by hand to make sure it starts, repeats, and stops the right way, and compare what the program would output to what it should output.
+
+Question: What actions could the developer have taken to minimize the number of errors?
+Your Response: The developer could have planned the program first with a flowchart or pseudocode before writing it, and tested each part as it was written instead of waiting until the end. Using the same variable names the whole way through, checking the math with simple test numbers, and reading the code over one more time before calling it done would have caught most of these errors early.
+
+Debugging Exercise (fixed):
+
+// This pseudocode is intended to determine whether students have
+// passed or failed a course; student needs to average 60 or
+// more on two tests.
+start
+   Declarations
+      num firstTest
+      num secondTest
+      num average
+      num PASSING = 60
+   output "Enter first score or 0 to quit "
+   input firstTest
+   while firstTest <> 0
+      output "Enter second score "
+      input secondTest
+      average = (firstTest + secondTest) / 2
+      output "Average is ", average
+      if average >= PASSING then
+         output "Pass"
+      else
+         output "Fail"
+      endif
+      output "Enter first score or 0 to quit "
+      input firstTest
+   endwhile
+stop
+
+Fixes I made:
+1. Added "input firstTest" after the first prompt. The program asked for the first score but never stored it, so the while loop had nothing to check.
+2. Added "input firstTest" at the end of the loop after the prompt, so the user can enter the next score or 0 to quit.
+3. Fixed the average calculation to average = (firstTest + secondTest) / 2. Without the parentheses, only the second score was divided by 2.
+4. Fixed the spelling of "ouput" to "output".
+5. Changed "not equal to" in the while statement to <> so it reads while firstTest <> 0.
